@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مولّد كتاب الطيور بصيغة Word (.docx)</title>
-  <!-- مكتبة توليد ملفات Word الحقيقية في المتصفح -->
   <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
   <style>
     :root {
@@ -117,7 +116,7 @@
       <strong>طريقة الاستخدام:</strong><br>
       انسخ الجدول من Excel أو Google Sheets والصقه في المربع أدناه بالترتيب التالي للأعمدة (مفصولة بـ Tab أو <code>|</code>):<br>
       <strong>1. الاسم العربي</strong> &nbsp;|&nbsp; <strong>2. الاسم اللاتيني</strong> &nbsp;|&nbsp; <strong>3. رقم/كود اللون أو الرمز (مثل: LC أو 60C659)</strong> &nbsp;|&nbsp; <strong>4. الشرح</strong><br>
-      <small>• سيتم إنشاء <strong>الصفحة الأولى</strong> لجدول ألوان القائمة الحمراء (IUCN) تلقائياً، ثم يوضع <strong>كل نوع في صفحة مستقلة</strong> مع رقم تسلسلي وتلوين حالة الحفظ في نهاية الشرح.</small>
+      <small>• سيتم إنشاء <strong>الصفحة الأولى</strong> لجدول ألوان القائمة الحمراء (IUCN) تلقائياً، ثم يوضع <strong>كل نوع في صفحة مستقلة</strong> مع رقم تسلسلي، الاسم العربي يميناً واللاتيني يساراً، وتلوين حالة الحفظ في نهاية الشرح.</small>
     </div>
 
     <textarea id="dataInput" placeholder="الصق بيانات الجدول هنا..."></textarea>
@@ -133,7 +132,6 @@
   </div>
 
   <script>
-    // جدول ألوان القائمة الحمراء IUCN
     const IUCN_LEGEND = [
       { code: "EX", name: "منقرض", hex: "000000", desc: "لا يوجد أي شك في موت آخر فرد من النوع." },
       { code: "EW", name: "منقرض في البرية", hex: "542344", desc: "يعيش فقط في الأسر أو خارج موطنه الطبيعي." },
@@ -146,20 +144,16 @@
       { code: "NE", name: "غير مُقيَّم", hex: "455A64", desc: "لم يتم تقييمه بعد وفق معايير القائمة الحمراء." }
     ];
 
-    // تحويل رقم أو رمز اللون المدخل إلى كود HEX صالح واسم الحالة
     function resolveColor(rawColor) {
       const val = (rawColor || "").trim().replace(/^#/, "").toUpperCase();
-      // مطابقة الرموز الدولية (LC, VU, NT...)
       const byCode = IUCN_LEGEND.find(item => item.code === val || item.name === rawColor.trim());
       if (byCode) {
         return { hex: byCode.hex, label: byCode.name };
       }
-      // مطابقة أرقام الألوان 1 إلى 9 حسب ترتيب الجدول
       const num = parseInt(val, 10);
       if (!isNaN(num) && num >= 1 && num <= IUCN_LEGEND.length) {
         return { hex: IUCN_LEGEND[num - 1].hex, label: IUCN_LEGEND[num - 1].name };
       }
-      // مطابقة كود HEX مباشر (مثل 60C659 أو D81E05)
       if (/^[0-9A-F]{6}$/.test(val)) {
         return { hex: val, label: "" };
       }
@@ -173,13 +167,10 @@
       const rows = [];
 
       for (const line of lines) {
-        // يدعم النسخ من Excel (Tab) أو الفاصل العمودي (|) أو الفاصلة المنقوطة (;)
         let parts = line.includes("\t") ? line.split("\t") :
                     line.includes("|") ? line.split("|") : line.split(";");
         parts = parts.map(p => p.trim());
         if (parts.length < 2) continue;
-
-        // تخطي صف العناوين إن وجد
         if (parts[0].includes("الاسم العربي") || parts[1].toLowerCase().includes("latin")) continue;
 
         rows.push({
@@ -194,9 +185,9 @@
 
     function loadSample() {
       document.getElementById("dataInput").value =
-`النعام الشائع\tStruthio camelus\tLC\tطائر من جنس (Struthio) يتبع للفصيلة (النعاميات) وهو (منقرض محلياً)، حجمه (ضخم جداً)، يتواجد في (السهول الصحراوية)، ويتغذى على (النباتات والبذور)، وهو من (أكبر الطيور الحية وأسرعها عدواً)، ويتأثر سلبياً بـ (الصيد الجائر وتدهور الموائل)، وهو (غير مهدد عالمياً ومنقرض محلياً).
-الإوزة الغراء الصغيرة\tAnser erythropus\tVU\tطائر من جنس (Anser) يتبع للفصيلة (البطية) وهو (مهاجر شتوي نادر)، حجمه (متوسط إلى كبير)، يتواجد في (الأهوار والبحيرات)، ويتغذى على (الأعشاب والنباتات المائية)، وهو من (الطيور المميزة بحلقة صفراء حول العين)، ويتأثر سلبياً بـ (الصيد الجائر وتدهور الأراضي الرطبة)، وهو (معرض للخطر).
-الشرشير المخطط\tMarmaronetta angustirostris\tNT\tطائر من جنس (Marmaronetta) يتبع للفصيلة (البطية) وهو (مقيم ومفرخ ومهاجر)، حجمه (متوسط)، يتواجد في (الأهوار العذبة)، ويتغذى على (البذور والنباتات المائية)، وهو من (الطيور المائية ذات التمويه الرخامي الفريد)، ويتأثر سلبياً بـ (جفاف الأهوار والصيد)، وهو (قريب من التهديد).`;
+`النعام الشائع | Struthio camelus | LC | طائر من جنس Struthio يتبع للفصيلة النعاميات وهو منقرض محلياً، حجمه ضخم جداً، يتواجد في السهول الصحراوية والبوادي المفتوحة، ويتغذى على النباتات والبذور والحشرات والزواحف الصغيرة، وهو من أكبر الطيور الحية وأسرعها عدواً على اليابسة ولا يطير، ويتأثر سلبياً بـ الصيد الجائر وتدهور الموائل، وهو غير مهدد عالمياً ومنقرض محلياً.
+بط صفار أبيض الوجه | Dendrocygna viduata | LC | طائر من جنس Dendrocygna يتبع للفصيلة البطية وهو نادر عَرضي، حجمه متوسط، يتواجد في الأهوار والبحيرات والمسطحات المائية الضحلة، ويتغذى على النباتات المائية والبذور واللافقاريات الصغيرة، وهو من الطيور المائية الاجتماعية ذات الصفير المميز، ويتأثر سلبياً بـ جفاف الأراضي الرطبة والصيد، وهو غير مهدد.
+الإوزة الغراء الصغيرة | Anser erythropus | VU | طائر من جنس Anser يتبع للفصيلة البطية وهو مهاجر شتوي نادر، حجمه متوسط إلى كبير، يتواجد في الأهوار والبحيرات والسبخات المغمورة، ويتغذى على الأعشاب القصيرة والنباتات المائية والبذور، وهو من أنواع الإوز النادرة المميزة بحلقة صفراء حول العين، ويتأثر سلبياً بـ الصيد الجائر وتدهور الأراضي الرطبة، وهو معرض للخطر.`;
       previewTable();
     }
 
@@ -231,7 +222,10 @@
       }
 
       document.getElementById("status").textContent = "جاري إنشاء ملف الوورد...";
-      const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, PageBreak, ShadingType } = docx;
+      const {
+        Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+        WidthType, AlignmentType, PageBreak, ShadingType
+      } = docx;
 
       const children = [];
 
@@ -247,7 +241,8 @@
               bold: true,
               size: 32,
               color: "0F4C26",
-              font: "Traditional Arabic"
+              font: "Traditional Arabic",
+              rightToLeft: true
             })
           ]
         })
@@ -263,7 +258,7 @@
                 new Paragraph({
                   alignment: AlignmentType.CENTER,
                   bidirectional: true,
-                  children: [new TextRun({ text: header, bold: true, color: "FFFFFF", size: 26, font: "Traditional Arabic" })]
+                  children: [new TextRun({ text: header, bold: true, color: "FFFFFF", size: 26, font: "Traditional Arabic", rightToLeft: true })]
                 })
               ]
             })
@@ -279,14 +274,14 @@
                 children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: item.code, bold: true, size: 24 })] })]
               }),
               new TableCell({
-                children: [new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: item.name, bold: true, color: item.hex, size: 26, font: "Traditional Arabic" })] })]
+                children: [new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: item.name, bold: true, color: item.hex, size: 26, font: "Traditional Arabic", rightToLeft: true })] })]
               }),
               new TableCell({
                 shading: { fill: item.hex, type: ShadingType.CLEAR },
                 children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `#${item.hex}`, color: "FFFFFF", bold: true, size: 22 })] })]
               }),
               new TableCell({
-                children: [new Paragraph({ alignment: AlignmentType.RIGHT, bidirectional: true, children: [new TextRun({ text: item.desc, size: 24, font: "Traditional Arabic" })] })]
+                children: [new Paragraph({ alignment: AlignmentType.RIGHT, bidirectional: true, children: [new TextRun({ text: item.desc, size: 24, font: "Traditional Arabic", rightToLeft: true })] })]
               })
             ]
           })
@@ -306,7 +301,6 @@
         const seq = index + 1;
         const colorInfo = resolveColor(row.colorRaw);
 
-        // فاصل صفحة قبل كل نوع (بما في ذلك بعد الصفحة الأولى)
         children.push(new Paragraph({ children: [new PageBreak()] }));
 
         // 1. التسلسل (رقم فقط)
@@ -321,39 +315,88 @@
                 bold: true,
                 size: 36,
                 color: "0F4C26",
-                font: "Traditional Arabic"
+                font: "Traditional Arabic",
+                rightToLeft: true
               })
             ]
           })
         );
 
-        // 2. الاسم العربي والاسم اللاتيني
+        // 2. الاسم العربي يميناً والاسم اللاتيني يساراً
         children.push(
-          new Paragraph({
-            alignment: AlignmentType.CENTER,
-            bidirectional: true,
-            spacing: { after: 240 },
-            children: [
-              new TextRun({
-                text: row.ar + "  ",
-                bold: true,
-                size: 34,
-                color: "0F4C26",
-                font: "Traditional Arabic"
-              }),
-              new TextRun({
-                text: `(${row.la})`,
-                italics: true,
-                bold: true,
-                size: 28,
-                color: "334155",
-                font: "Times New Roman"
+          new Table({
+            width: { size: 100, type: WidthType.PERCENTAGE },
+            visuallyRightToLeft: true,
+            borders: {
+              top: { style: "none", size: 0, color: "auto" },
+              bottom: { style: "none", size: 0, color: "auto" },
+              left: { style: "none", size: 0, color: "auto" },
+              right: { style: "none", size: 0, color: "auto" },
+              insideHorizontal: { style: "none", size: 0, color: "auto" },
+              insideVertical: { style: "none", size: 0, color: "auto" }
+            },
+            rows: [
+              new TableRow({
+                children: [
+                  new TableCell({
+                    width: { size: 55, type: WidthType.PERCENTAGE },
+                    borders: {
+                      top: { style: "none", size: 0, color: "auto" },
+                      bottom: { style: "none", size: 0, color: "auto" },
+                      left: { style: "none", size: 0, color: "auto" },
+                      right: { style: "none", size: 0, color: "auto" }
+                    },
+                    children: [
+                      new Paragraph({
+                        alignment: AlignmentType.RIGHT,
+                        bidirectional: true,
+                        spacing: { after: 200 },
+                        children: [
+                          new TextRun({
+                            text: row.ar,
+                            bold: true,
+                            size: 34,
+                            color: "0F4C26",
+                            font: "Traditional Arabic",
+                            rightToLeft: true
+                          })
+                        ]
+                      })
+                    ]
+                  }),
+                  new TableCell({
+                    width: { size: 45, type: WidthType.PERCENTAGE },
+                    borders: {
+                      top: { style: "none", size: 0, color: "auto" },
+                      bottom: { style: "none", size: 0, color: "auto" },
+                      left: { style: "none", size: 0, color: "auto" },
+                      right: { style: "none", size: 0, color: "auto" }
+                    },
+                    children: [
+                      new Paragraph({
+                        alignment: AlignmentType.LEFT,
+                        bidirectional: false,
+                        spacing: { after: 200 },
+                        children: [
+                          new TextRun({
+                            text: `(${row.la})`,
+                            italics: true,
+                            bold: true,
+                            size: 28,
+                            color: "334155",
+                            font: "Times New Roman"
+                          })
+                        ]
+                      })
+                    ]
+                  })
+                ]
               })
             ]
           })
         );
 
-        // 3. شرح النوع مع تلوين العبارة الأخيرة (حالة الحفظ) بلون القائمة الحمراء
+        // 3. شرح النوع مع تلوين حالة الحفظ في النهاية
         let mainText = row.desc;
         let coloredTail = "";
         const match = row.desc.match(/^(.*؟?\s*وهو\s*)(\(?[^()]+?\)?\s*(?:حسب القائمة الحمراء.*)?\.?)$/);
@@ -374,14 +417,16 @@
                 text: mainText,
                 size: 28,
                 color: "1E293B",
-                font: "Traditional Arabic"
+                font: "Traditional Arabic",
+                rightToLeft: true
               }),
               new TextRun({
                 text: coloredTail,
                 bold: true,
                 size: 28,
                 color: colorInfo.hex,
-                font: "Traditional Arabic"
+                font: "Traditional Arabic",
+                rightToLeft: true
               })
             ]
           })
