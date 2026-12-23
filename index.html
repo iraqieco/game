@@ -1,556 +1,416 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تحدي التنوع البيولوجي - عراقي إيكو</title>
-    <style>
-        :root {
-            --primary: #1b5e20;
-            --primary-light: #2e7d32;
-            --accent: #e8f5e9;
-            --bg: #f4f7f5;
-            --text: #1c2820;
-            --white: #ffffff;
-            --correct: #2e7d32;
-            --wrong: #c62828;
-            --locked: #cfd8dc;
-        }
-        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body {
-            margin: 0; padding: 0; background-color: var(--bg); color: var(--text);
-            display: flex; flex-direction: column; min-height: 100vh;
-        }
-        header {
-            background: var(--primary); color: var(--white); padding: 16px;
-            text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-        }
-        header h1 { margin: 0; font-size: 1.3rem; }
-        header p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.9; }
-        .container {
-            max-width: 600px; width: 100%; margin: 16px auto; padding: 0 14px; flex: 1;
-        }
-        .card {
-            background: var(--white); border-radius: 12px; padding: 16px;
-            margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            border: 1px solid #e0e8e2;
-        }
-        .kingdom-btn {
-            width: 100%; text-align: right; background: var(--white);
-            border: 2px solid var(--primary-light); border-radius: 10px;
-            padding: 14px; margin-bottom: 10px; cursor: pointer;
-            display: flex; justify-content: space-between; align-items: center;
-            transition: 0.2s;
-        }
-        .kingdom-btn:hover { background: var(--accent); }
-        .kingdom-title { font-weight: bold; font-size: 1.05rem; color: var(--primary); }
-        .kingdom-sub { font-size: 0.8rem; color: #556; margin-top: 3px; }
-        .badge {
-            background: var(--accent); color: var(--primary); padding: 4px 10px;
-            border-radius: 20px; font-size: 0.8rem; font-weight: bold;
-        }
-        .stages-grid {
-            display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px;
-        }
-        .stage-btn {
-            padding: 14px; border-radius: 10px; border: none; font-size: 1rem;
-            font-weight: bold; cursor: pointer; text-align: right;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .stage-open { background: var(--primary-light); color: var(--white); }
-        .stage-done { background: var(--accent); color: var(--primary); border: 1px solid var(--primary); }
-        .stage-locked { background: var(--locked); color: #607d8b; cursor: not-allowed; }
-        .q-img {
-            width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px;
-            margin-bottom: 12px; display: none;
-        }
-        .q-text { font-size: 1.1rem; font-weight: bold; margin-bottom: 14px; line-height: 1.5; }
-        .opt-btn {
-            width: 100%; padding: 12px; margin-bottom: 8px; border-radius: 8px;
-            border: 1.5px solid #cbd5ce; background: var(--white); text-align: right;
-            font-size: 0.95rem; cursor: pointer; transition: 0.15s;
-        }
-        .opt-btn.correct { background: #e8f5e9; border-color: var(--correct); color: var(--correct); font-weight: bold; }
-        .opt-btn.wrong { background: #ffebee; border-color: var(--wrong); color: var(--wrong); }
-        .fact-box {
-            background: var(--accent); border-right: 4px solid var(--primary);
-            padding: 10px 12px; border-radius: 6px; margin-top: 10px;
-            font-size: 0.9rem; line-height: 1.4; display: none;
-        }
-        .nav-btn {
-            background: var(--primary); color: var(--white); border: none;
-            padding: 10px 18px; border-radius: 8px; font-size: 0.95rem;
-            cursor: pointer; margin-top: 12px; width: 100%; font-weight: bold;
-        }
-        .back-btn {
-            background: transparent; color: var(--primary); border: 1px solid var(--primary);
-            padding: 6px 12px; border-radius: 6px; cursor: pointer; margin-bottom: 12px;
-            font-size: 0.85rem; font-weight: bold;
-        }
-        .top-bar {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 10px; font-size: 0.85rem; color: #455;
-        }
-        footer {
-            text-align: center; padding: 12px; font-size: 0.8rem; color: #667;
-        }
-        footer a { color: var(--primary); text-decoration: none; font-weight: bold; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مولّد كتاب الطيور بصيغة Word (.docx)</title>
+  <!-- مكتبة توليد ملفات Word الحقيقية في المتصفح -->
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+  <style>
+    :root {
+      --green: #0f4c26;
+      --light-green: #e8f5e9;
+      --border: #cbd5e1;
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 16px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    h1 {
+      color: var(--green);
+      font-size: 1.4rem;
+      margin-top: 0;
+      border-bottom: 2px solid var(--green);
+      padding-bottom: 10px;
+    }
+    .hint {
+      background: var(--light-green);
+      border-right: 4px solid var(--green);
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 240px;
+      box-sizing: border-box;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    button {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #475569;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    .status {
+      margin-top: 12px;
+      font-weight: bold;
+      color: var(--green);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: right;
+    }
+    th {
+      background: var(--green);
+      color: #fff;
+    }
+    .color-dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-left: 6px;
+      border: 1px solid #666;
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <h1>مولّد ملف Word (.docx) للأنواع — صفحة لكل نوع</h1>
 
-<header>
-    <h1>تحدي التنوع البيولوجي في العراق</h1>
-    <p>موسوعة عراقي إيكو التفاعلية - الممالك الخمس</p>
-</header>
+    <div class="hint">
+      <strong>طريقة الاستخدام:</strong><br>
+      انسخ الجدول من Excel أو Google Sheets والصقه في المربع أدناه بالترتيب التالي للأعمدة (مفصولة بـ Tab أو <code>|</code>):<br>
+      <strong>1. الاسم العربي</strong> &nbsp;|&nbsp; <strong>2. الاسم اللاتيني</strong> &nbsp;|&nbsp; <strong>3. رقم/كود اللون أو الرمز (مثل: LC أو 60C659)</strong> &nbsp;|&nbsp; <strong>4. الشرح</strong><br>
+      <small>• سيتم إنشاء <strong>الصفحة الأولى</strong> لجدول ألوان القائمة الحمراء (IUCN) تلقائياً، ثم يوضع <strong>كل نوع في صفحة مستقلة</strong> مع رقم تسلسلي وتلوين حالة الحفظ في نهاية الشرح.</small>
+    </div>
 
-<div class="container" id="app"></div>
+    <textarea id="dataInput" placeholder="الصق بيانات الجدول هنا..."></textarea>
 
-<footer>
-    <a href="https://iraqieco.github.io/database/">العودة إلى قاعدة بيانات عراقي إيكو</a>
-</footer>
+    <div class="controls">
+      <button onclick="generateDocx()">توليد وتحميل ملف Word (.docx)</button>
+      <button class="secondary" onclick="loadSample()">إدراج مثال تجريبي</button>
+      <button class="secondary" onclick="previewTable()">معاينة الجدول</button>
+    </div>
 
-<script>
-// بيانات اللعبة: 5 ممالك × 3 مراحل
-// يمكنك إضافة صور لأي سؤال بوضع رابط الصورة المباشر داخل خاصية img: "https://..."
-const gameData = [
-    {
-        id: "animalia",
-        name: "1. مملكة الحيوانات (Animalia)",
-        desc: "الطيور، الثدييات، الزواحف، البرمائيات، واللافقاريات في العراق",
-        stages: [
-            {
-                title: "المرحلة الأولى: الطيور والبيئة المحلية",
-                passScore: 2,
-                questions: [
-                    {
-                        q: "أي من هذه الطيور يُعد من الطيور المقيمة والشائعة جداً في بساتين ومدن العراق؟",
-                        img: "",
-                        options: ["بلبل أبيض الخدين", "البطريق الإمبراطوري", "طائر الكيوي", "طائر الطوقان"],
-                        answer: 0,
-                        fact: "بلبل أبيض الخدين (Pycnonotus leucotis) من أشهر الطيور المقيمة في وسط وجنوب العراق."
-                    },
-                    {
-                        q: "ما هو الاسم العلمي لليمامة المطوقة الأوراسية المنتشرة في العراق؟",
-                        img: "",
-                        options: ["Passer domesticus", "Streptopelia decaocto", "Columba livia", "Corvus cornix"],
-                        answer: 1,
-                        fact: "Streptopelia decaocto تتميز بطوق أسود نصف دائري على مؤخرة العنق."
-                    },
-                    {
-                        q: "أي بيئة عراقية تُعد المحطة الأهم للطيور المائية المهاجرة شتاءً؟",
-                        img: "",
-                        options: ["الصحراء الغربية", "أهوار جنوب العراق", "قمم جبال حصاروست", "بادية الجزيرة"],
-                        answer: 1,
-                        fact: "تستقبل الأهوار العراقية مئات الآلاف من الطيور المائية المهاجرة سنوياً."
-                    }
-                ]
-            },
-            {
-                title: "المرحلة الثانية: الثدييات والزواحف",
-                passScore: 2,
-                questions: [
-                    {
-                        q: "أي من هذه الثدييات يُعد مهدداً بالانقراض ويعيش في بيئة الأهوار العراقية؟",
-                        img: "",
-                        options: ["قضاعة ناعمة الفراء (كلب الماء)", "الدب القطبي", "الكنغر الأحمر", "اللاما"],
-                        answer: 0,
-                        fact: "توجد سلالة عراقية متوطنة من القضاعة ناعمة الفراء في أهوار جنوب العراق."
-                    },
-                    {
-                        q: "ما هي أكبر أفعى سامة مسجلة في البيئة العراقية؟",
-                        img: "",
-                        options: ["الأفعى المقرنة", "الكوبرا العربية", "الأفعى الحارية", "الأصلة الشبكية"],
-                        answer: 1,
-                        fact: "الكوبرا العربية (Naja arabica) من أندر وأكبر الأفاعي السامة في المناطق الصحراوية."
-                    }
-                ]
-            },
-            {
-                title: "المرحلة الثالثة: التصنيف المتقدم",
-                passScore: 2,
-                questions: [
-                    {
-                        q: "إلى أي رتبة ينتمي طائر أبو منجل الناسك المهدد عالمياً بالانقراض؟",
-                        img: "",
-                        options: ["البجعيات (Pelecaniformes)", "الجواثم (Passeriformes)", "الصقريات (Falconiformes)", "البوميات (Strigiformes)"],
-                        answer: 0,
-                        fact: "يُصنف أبو منجل الناسك (Geronticus eremita) ضمن رتبة البجعيات."
-                    },
-                    {
-                        q: "أي من البرمائيات التالية ينتشر بكثرة قرب الأنهار والبرك في ديالى وبغداد؟",
-                        img: "",
-                        options: ["ضفدع المستنقعات (Pelophylax ridibundus)", "سلمندر النار", "ضفدع السهام السام", "العلجوم الذهبي"],
-                        answer: 0,
-                        fact: "ضفدع المستنقعات هو أكثر البرمائيات انتشاراً في المسطحات المائية العراقية."
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        id: "plantae",
-        name: "2. مملكة النباتات (Plantae)",
-        desc: "الأشجار، الشجيرات، النباتات البرية والطبية في العراق",
-        stages: [
-            {
-                title: "المرحلة الأولى: الأشجار والنباتات الشائعة",
-                passScore: 2,
-                questions: [
-                    {
-                        q: "ما هو الاسم العلمي لشجرة السدر (النبق) المنتشرة في العراق؟",
-                        img: "",
-                        options: ["Ziziphus spina-christi", "Phoenix dactylifera", "Populus euphratica", "Tamarix aphylla"],
-                        answer: 0,
-                        fact: "شجرة السدر (Ziziphus spina-christi) تتحمل الجفاف والحرارة العالية في العراق."
-                    },
-                    {
-                        q: "أي من هذه النباتات يُعد نباتاً مائياً غازياً يسبب مشاكل بيئية في نهري دجلة والفرات؟",
-                        img: "",
-                        options: ["زهرة النيل (ياسنت الماء)", "القصب", "البردي", "الغرب الفراتي"],
-                        answer: 0,
-                        fact: "زهرة النيل (Pontederia crassipes) تستهلك كميات كبيرة من المياه وتحجب الضوء عن الأحياء المائية."
-                    }
-                ]
-            },
-            {
-                title: "المرحلة الثانية: النباتات البرية والطبية",
-                passScore: 1,
-                questions: [
-                    {
-                        q: "إلى أي فصيلة ينتمي نبات الحندقوق الهندي (Melilotus indicus)؟",
-                        img: "",
-                        options: ["الفصيلة البقولية (Fabaceae)", "الفصيلة النجيلية", "الفصيلة الخيمية", "الفصيلة الشفوية"],
-                        answer: 0,
-                        fact: "ينتمي الحندقوق إلى الفصيلة البقولية وينتشر كعشب بري في الحقول."
-                    }
-                ]
-            },
-            {
-                title: "المرحلة الثالثة: الفلورا العراقية",
-                passScore: 1,
-                questions: [
-                    {
-                        q: "ما اسم الموسوعة النباتية المرجعية الأشهر التي وثقت نباتات العراق؟",
-                        img: "",
-                        options: ["Flora of Iraq", "الحيوان للجاحظ", "طيور العراق", "معجم النبات"],
-                        answer: 0,
-                        fact: "سلسلة Flora of Iraq الصادرة عن وزارة الزراعة العراقية وحدائق كيو الملكية هي المرجع الأساس."
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        id: "fungi",
-        name: "3. مملكة الفطريات (Fungi)",
-        desc: "الفطريات الكبيرة، الكمأ، الأشنات، والفطريات المجهرية",
-        stages: [
-            {
-                title: "المرحلة الأولى: أساسيات الفطريات",
-                passScore: 2,
-                questions: [
-                    {
-                        q: "ما اسم الفطر الصحراوي الموسمي الشهير الذي ينمو في البوادي العراقية بعد الأمطار الرعدية؟",
-                        img: "",
-                        options: ["الكمأ (الفقع)", "عيش الغراب المحاري", "فطر الخميرة", "عفن الخبز"],
-                        answer: 0,
-                        fact: "ينتمي الكمأ الصحراوي غالباً إلى جنس Terfezia ويعيش معيشة تكافلية مع جذور نبات الرقروق."
-                    },
-                    {
-                        q: "بماذا تختلف الفطريات جوهرياً عن النباتات؟",
-                        img: "",
-                        options: ["لا تقوم بالبناء الضوئي وجدارها من الكايتين", "تحتوي على الكلوروفيل", "تنتج بذوراً مغطاة", "لها جذور حقيقية"],
-                        answer: 0,
-                        fact: "الفطريات كائنات غير ذاتية التغذية وتعتمد على الامتصاص."
-                    }
-                ]
-            },
-            {
-                title: "المرحلة الثانية: الفطريات والتكافل",
-                passScore: 1,
-                questions: [
-                    {
-                        q: "الأشنات (Lichens) التي تنمو على الصخور وجذوع الأشجار في شمال العراق هي علاقة تكافلية بين:",
-                        img: "",
-                        options: ["فطر وطحلب (أو بكتيريا زرقاء)", "نبات وحشرة", "فطر وفيروس", "طحلب وبروتوزوا"],
-                        answer: 0,
-                        fact: "تُعد الأشنات مؤشراً حيوياً ممتازاً على نقاء الهواء."
-                    }
-                ]
-            },
-            {
-                title: "المرحلة الثالثة: البيئة الفطرية",
-                passScore: 1,
-                questions: [
-                    {
-                        q: "ما الدور البيئي الأهم للفطريات الرمية في الغابات والبساتين؟",
-                        img: "",
-                        options: ["تحليل المواد العضوية وإعادة تدوير المغذيات", "تثبيت النيتروجين الجوي فقط", "إنتاج الأكسجين", "افتراس الحشرات الكبيرة"],
-                        answer: 0,
-                        fact: "لولا الفطريات الرمية لتراكمت بقايا الأشجار والأوراق دون تحلل."
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        id: "protista",
-        name: "4. مملكة الطلائعيات (Protista)",
-        desc: "الطحالب، الأوليات، وكائنات المياه العذبة المجهرية",
-        stages: [
-            {
-                title: "المرحلة الأولى: كائنات المياه العذبة",
-                passScore: 2,
-                questions: [
-                    {
-                        q: "أي من الكائنات التالية يُصنف ضمن الطلائعيات شبيهة الحيوانات ويتحرك بالأقدام الكاذبة؟",
-                        img: "",
-                        options: ["الأميبا (Amoeba)", "البراميسيوم", "اليوغلينا", "السبيروجيرا"],
-                        answer: 0,
-                        fact: "تستخدم الأميبا الأقدام الكاذبة للحركة واقتناص الغذاء في المياه العذبة."
-                    },
-                    {
-                        q: "بماذا يتحرك البراميسيوم (Paramecium) في برك المياه العذبة؟",
-                        img: "",
-                        options: ["الأهداب", "الأسواط", "الأقدام الكاذبة", "لا يتحرك"],
-                        answer: 0,
-                        fact: "يغطي جسم البراميسيوم آلاف الأهداب الدقيقة التي تساعده على السباحة السريعة."
-                    }
-                ]
-            },
-            {
-                title: "المرحلة الثانية: الطحالب",
-                passScore: 1,
-                questions: [
-                    {
-                        q: "تُعد الدياتومات (Diatoms) جزءاً أساسياً من العوالق النباتية في الأنهار، ممَّ يتكون جدارها الخلوي؟",
-                        img: "",
-                        options: ["السيليكا (الزجاج الطبيعي)", "السليلوز", "الكايتين", "كربونات الكالسيوم"],
-                        answer: 0,
-                        fact: "تتميز الدياتومات بأصداف سيليكية ذات أشكال هندسية دقيقة."
-                    }
-                ]
-            },
-            {
-                title: "المرحلة الثالثة: الأهمية البيئية",
-                passScore: 1,
-                questions: [
-                    {
-                        q: "ما السمة المميزة لليوغلينا (Euglena)؟",
-                        img: "",
-                        options: ["تجمع بين البناء الضوئي والتغذية العضوية", "تعيش في الحمم البركانية", "متعددة الخلايا", "بدائية النواة"],
-                        answer: 0,
-                        fact: "تحتوي اليوغلينا على بلاستيدات خضراء وتتحرك بواسطة سوط."
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        id: "monera",
-        name: "5. مملكة البدائيات (Monera)",
-        desc: "البكتيريا، البكتيريا الزرقاء، والكائنات الدقيقة",
-        stages: [
-            {
-                title: "المرحلة الأولى: خصائص البدائيات",
-                passScore: 2,
-                questions: [
-                    {
-                        q: "ما الصفة الأساسية التي تميز كائنات مملكة البدائيات عن باقي الممالك الأربع؟",
-                        img: "",
-                        options: ["بدائية النواة (لا تملك نواة محاطة بغشاء)", "متعددة الخلايا", "تحتوي على ميتوكوندريا", "تتكاثر بالبذور"],
-                        answer: 0,
-                        fact: "المادة الوراثية في البكتيريا تسبح في السيتوبلازم دون غلاف نووي."
-                    },
-                    {
-                        q: "أي مجموعة من البكتيريا مسؤولة عن إنتاج نسبة كبيرة من الأكسجين في المسطحات المائية؟",
-                        img: "",
-                        options: ["البكتيريا الزرقاء (Cyanobacteria)", "بكتيريا التربة العقدية", "بكتيريا التخمر", "العتائق الملحية"],
-                        answer: 0,
-                        fact: "تُعرف البكتيريا الزرقاء سابقاً بالطحالب الخضراء المزرقة وتقوم بالبناء الضوئي."
-                    }
-                ]
-            },
-            {
-                title: "المرحلة الثانية: البكتيريا والزراعة",
-                passScore: 1,
-                questions: [
-                    {
-                        q: "ما الفائدة التي تقدمها بكتيريا الريزوبيوم (Rhizobium) للنباتات البقولية في التربة؟",
-                        img: "",
-                        options: ["تثبيت النيتروجين الجوي وتحويله لمركبات مفيدة", "امتصاص الفسفور فقط", "مكافحة القوارض", "تفتيت الصخور"],
-                        answer: 0,
-                        fact: "تعيش هذه البكتيريا في عقد جذرية على جذور البقوليات وتزيد خصوبة التربة."
-                    }
-                ]
-            },
-            {
-                title: "المرحلة الثالثة: التكيفات القصوى",
-                passScore: 1,
-                questions: [
-                    {
-                        q: "أي من الكائنات الدقيقة قادرة على العيش في الينابيع الحارة والبيئات شديدة الملوحة؟",
-                        img: "",
-                        options: ["العتائق (Archaea)", "الأميبا", "الكمأ", "الدياتومات"],
-                        answer: 0,
-                        fact: "تمتلك العتائق أغشية خلوية تتحمل الظروف البيئية القاسية."
-                    }
-                ]
-            }
-        ]
+    <div id="status" class="status"></div>
+    <div id="previewArea"></div>
+  </div>
+
+  <script>
+    // جدول ألوان القائمة الحمراء IUCN
+    const IUCN_LEGEND = [
+      { code: "EX", name: "منقرض", hex: "000000", desc: "لا يوجد أي شك في موت آخر فرد من النوع." },
+      { code: "EW", name: "منقرض في البرية", hex: "542344", desc: "يعيش فقط في الأسر أو خارج موطنه الطبيعي." },
+      { code: "CR", name: "مهدد بالانقراض بشدة", hex: "D81E05", desc: "يواجه خطر انقراض مرتفع للغاية في البرية." },
+      { code: "EN", name: "مهدد بالانقراض", hex: "FC7F3F", desc: "يواجه خطر انقراض مرتفع جداً في البرية." },
+      { code: "VU", name: "معرض للخطر", hex: "D4AF37", desc: "يواجه خطر انقراض مرتفع في البرية (أصفر ذهبي واضح للقراءة)." },
+      { code: "NT", name: "قريب من التهديد", hex: "7CB342", desc: "قريب من استيفاء معايير التهديد مستقبلاً." },
+      { code: "LC", name: "غير مهدد", hex: "2E7D32", desc: "واسع الانتشار ووفير الأعداد ولا يواجه خطراً وشيكاً." },
+      { code: "DD", name: "ناقص البيانات", hex: "757575", desc: "لا تتوفر معلومات كافية لتقييم خطر انقراضه." },
+      { code: "NE", name: "غير مُقيَّم", hex: "455A64", desc: "لم يتم تقييمه بعد وفق معايير القائمة الحمراء." }
+    ];
+
+    // تحويل رقم أو رمز اللون المدخل إلى كود HEX صالح واسم الحالة
+    function resolveColor(rawColor) {
+      const val = (rawColor || "").trim().replace(/^#/, "").toUpperCase();
+      // مطابقة الرموز الدولية (LC, VU, NT...)
+      const byCode = IUCN_LEGEND.find(item => item.code === val || item.name === rawColor.trim());
+      if (byCode) {
+        return { hex: byCode.hex, label: byCode.name };
+      }
+      // مطابقة أرقام الألوان 1 إلى 9 حسب ترتيب الجدول
+      const num = parseInt(val, 10);
+      if (!isNaN(num) && num >= 1 && num <= IUCN_LEGEND.length) {
+        return { hex: IUCN_LEGEND[num - 1].hex, label: IUCN_LEGEND[num - 1].name };
+      }
+      // مطابقة كود HEX مباشر (مثل 60C659 أو D81E05)
+      if (/^[0-9A-F]{6}$/.test(val)) {
+        return { hex: val, label: "" };
+      }
+      return { hex: "2E7D32", label: rawColor.trim() };
     }
-];
 
-// حفظ التقدم في المتصفح
-let progress = JSON.parse(localStorage.getItem('iraqieco_game_progress')) || {};
+    function parseRows() {
+      const raw = document.getElementById("dataInput").value.trim();
+      if (!raw) return [];
+      const lines = raw.split(/\r?\n/).filter(l => l.trim() !== "");
+      const rows = [];
 
-function saveProgress() {
-    localStorage.setItem('iraqieco_game_progress', JSON.stringify(progress));
-}
+      for (const line of lines) {
+        // يدعم النسخ من Excel (Tab) أو الفاصل العمودي (|) أو الفاصلة المنقوطة (;)
+        let parts = line.includes("\t") ? line.split("\t") :
+                    line.includes("|") ? line.split("|") : line.split(";");
+        parts = parts.map(p => p.trim());
+        if (parts.length < 2) continue;
 
-function getUnlockedStage(kingdomId) {
-    return progress[kingdomId] || 0; // 0 تعني المرحلة الأولى مفتوحة
-}
+        // تخطي صف العناوين إن وجد
+        if (parts[0].includes("الاسم العربي") || parts[1].toLowerCase().includes("latin")) continue;
 
-const app = document.getElementById('app');
+        rows.push({
+          ar: parts[0] || "",
+          la: parts[1] || "",
+          colorRaw: parts[2] || "LC",
+          desc: parts.slice(3).join(" ") || ""
+        });
+      }
+      return rows;
+    }
 
-// الشاشة الرئيسية: الممالك الخمس
-function renderHome() {
-    let html = `<div class="card"><strong>اختر المملكة لبدء التحدي:</strong><p style="font-size:0.85rem;color:#556;margin:4px 0 0;">أكمل مراحل كل مملكة بالتسلسل لفتح المرحلة التالية.</p></div>`;
-    gameData.forEach((k, idx) => {
-        const unlocked = getUnlockedStage(k.id);
-        const completedText = unlocked >= k.stages.length ? "مكتملة ✓" : `${unlocked}/${k.stages.length} مراحل`;
-        html += `
-            <button class="kingdom-btn" onclick="renderKingdom(${idx})">
-                <div>
-                    <div class="kingdom-title">${k.name}</div>
-                    <div class="kingdom-sub">${k.desc}</div>
-                </div>
-                <span class="badge">${completedText}</span>
-            </button>
-        `;
-    });
-    app.innerHTML = html;
-}
+    function loadSample() {
+      document.getElementById("dataInput").value =
+`النعام الشائع\tStruthio camelus\tLC\tطائر من جنس (Struthio) يتبع للفصيلة (النعاميات) وهو (منقرض محلياً)، حجمه (ضخم جداً)، يتواجد في (السهول الصحراوية)، ويتغذى على (النباتات والبذور)، وهو من (أكبر الطيور الحية وأسرعها عدواً)، ويتأثر سلبياً بـ (الصيد الجائر وتدهور الموائل)، وهو (غير مهدد عالمياً ومنقرض محلياً).
+الإوزة الغراء الصغيرة\tAnser erythropus\tVU\tطائر من جنس (Anser) يتبع للفصيلة (البطية) وهو (مهاجر شتوي نادر)، حجمه (متوسط إلى كبير)، يتواجد في (الأهوار والبحيرات)، ويتغذى على (الأعشاب والنباتات المائية)، وهو من (الطيور المميزة بحلقة صفراء حول العين)، ويتأثر سلبياً بـ (الصيد الجائر وتدهور الأراضي الرطبة)، وهو (معرض للخطر).
+الشرشير المخطط\tMarmaronetta angustirostris\tNT\tطائر من جنس (Marmaronetta) يتبع للفصيلة (البطية) وهو (مقيم ومفرخ ومهاجر)، حجمه (متوسط)، يتواجد في (الأهوار العذبة)، ويتغذى على (البذور والنباتات المائية)، وهو من (الطيور المائية ذات التمويه الرخامي الفريد)، ويتأثر سلبياً بـ (جفاف الأهوار والصيد)، وهو (قريب من التهديد).`;
+      previewTable();
+    }
 
-// شاشة مراحل المملكة
-function renderKingdom(kIdx) {
-    const kingdom = gameData[kIdx];
-    const unlocked = getUnlockedStage(kingdom.id);
-    let html = `
-        <button class="back-btn" onclick="renderHome()">→ العودة للممالك الخمس</button>
-        <div class="card">
-            <div class="kingdom-title">${kingdom.name}</div>
-            <div class="kingdom-sub">${kingdom.desc}</div>
-            <div class="stages-grid">
-    `;
-    kingdom.stages.forEach((st, sIdx) => {
-        if (sIdx < unlocked) {
-            html += `<button class="stage-btn stage-done" onclick="startStage(${kIdx}, ${sIdx})"><span>${st.title}</span><span>مكتملة ✓</span></button>`;
-        } else if (sIdx === unlocked) {
-            html += `<button class="stage-btn stage-open" onclick="startStage(${kIdx}, ${sIdx})"><span>${st.title}</span><span>ابدأ ◀</span></button>`;
-        } else {
-            html += `<button class="stage-btn stage-locked" disabled><span>${st.title}</span><span>مقفلة 🔒</span></button>`;
+    function previewTable() {
+      const rows = parseRows();
+      const area = document.getElementById("previewArea");
+      if (!rows.length) {
+        area.innerHTML = "<p>لا توجد بيانات صالحة للمعاينة.</p>";
+        return;
+      }
+      let html = `<table><thead><tr><th>ت</th><th>الاسم العربي</th><th>الاسم اللاتيني</th><th>اللون</th><th>الشرح</th></tr></thead><tbody>`;
+      rows.forEach((r, idx) => {
+        const c = resolveColor(r.colorRaw);
+        html += `<tr>
+          <td>${idx + 1}</td>
+          <td>${r.ar}</td>
+          <td dir="ltr"><i>${r.la}</i></td>
+          <td><span class="color-dot" style="background:#${c.hex}"></span>${r.colorRaw}</td>
+          <td>${r.desc}</td>
+        </tr>`;
+      });
+      html += `</tbody></table>`;
+      area.innerHTML = html;
+      document.getElementById("status").textContent = `تم التعرف على ${rows.length} نوعاً بنجاح.`;
+    }
+
+    async function generateDocx() {
+      const rows = parseRows();
+      if (!rows.length) {
+        alert("يرجى لصق بيانات الجدول أولاً.");
+        return;
+      }
+
+      document.getElementById("status").textContent = "جاري إنشاء ملف الوورد...";
+      const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, PageBreak, ShadingType } = docx;
+
+      const children = [];
+
+      // === الصفحة الأولى: جدول ألوان حالات الحفظ IUCN ===
+      children.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          bidirectional: true,
+          spacing: { after: 240 },
+          children: [
+            new TextRun({
+              text: "جدول ألوان حالات الحفظ حسب القائمة الحمراء للاتحاد الدولي لحفظ الطبيعة (IUCN)",
+              bold: true,
+              size: 32,
+              color: "0F4C26",
+              font: "Traditional Arabic"
+            })
+          ]
+        })
+      );
+
+      const legendRows = [
+        new TableRow({
+          tableHeader: true,
+          children: ["الرمز", "حالة الحفظ", "اللون المعتمد", "الوصف"].map(header =>
+            new TableCell({
+              shading: { fill: "0F4C26", type: ShadingType.CLEAR },
+              children: [
+                new Paragraph({
+                  alignment: AlignmentType.CENTER,
+                  bidirectional: true,
+                  children: [new TextRun({ text: header, bold: true, color: "FFFFFF", size: 26, font: "Traditional Arabic" })]
+                })
+              ]
+            })
+          )
+        })
+      ];
+
+      IUCN_LEGEND.forEach(item => {
+        legendRows.push(
+          new TableRow({
+            children: [
+              new TableCell({
+                children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: item.code, bold: true, size: 24 })] })]
+              }),
+              new TableCell({
+                children: [new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: item.name, bold: true, color: item.hex, size: 26, font: "Traditional Arabic" })] })]
+              }),
+              new TableCell({
+                shading: { fill: item.hex, type: ShadingType.CLEAR },
+                children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `#${item.hex}`, color: "FFFFFF", bold: true, size: 22 })] })]
+              }),
+              new TableCell({
+                children: [new Paragraph({ alignment: AlignmentType.RIGHT, bidirectional: true, children: [new TextRun({ text: item.desc, size: 24, font: "Traditional Arabic" })] })]
+              })
+            ]
+          })
+        );
+      });
+
+      children.push(
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          visuallyRightToLeft: true,
+          rows: legendRows
+        })
+      );
+
+      // === صفحات الأنواع: كل نوع في صفحة مستقلة ===
+      rows.forEach((row, index) => {
+        const seq = index + 1;
+        const colorInfo = resolveColor(row.colorRaw);
+
+        // فاصل صفحة قبل كل نوع (بما في ذلك بعد الصفحة الأولى)
+        children.push(new Paragraph({ children: [new PageBreak()] }));
+
+        // 1. التسلسل (رقم فقط)
+        children.push(
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            bidirectional: true,
+            spacing: { after: 120 },
+            children: [
+              new TextRun({
+                text: String(seq),
+                bold: true,
+                size: 36,
+                color: "0F4C26",
+                font: "Traditional Arabic"
+              })
+            ]
+          })
+        );
+
+        // 2. الاسم العربي والاسم اللاتيني
+        children.push(
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            bidirectional: true,
+            spacing: { after: 240 },
+            children: [
+              new TextRun({
+                text: row.ar + "  ",
+                bold: true,
+                size: 34,
+                color: "0F4C26",
+                font: "Traditional Arabic"
+              }),
+              new TextRun({
+                text: `(${row.la})`,
+                italics: true,
+                bold: true,
+                size: 28,
+                color: "334155",
+                font: "Times New Roman"
+              })
+            ]
+          })
+        );
+
+        // 3. شرح النوع مع تلوين العبارة الأخيرة (حالة الحفظ) بلون القائمة الحمراء
+        let mainText = row.desc;
+        let coloredTail = "";
+        const match = row.desc.match(/^(.*؟?\s*وهو\s*)(\(?[^()]+?\)?\s*(?:حسب القائمة الحمراء.*)?\.?)$/);
+        if (match) {
+          mainText = match[1];
+          coloredTail = match[2];
+        } else if (colorInfo.label) {
+          coloredTail = ` (${colorInfo.label})`;
         }
-    });
-    html += `</div></div>`;
-    app.innerHTML = html;
-}
 
-// تشغيل مرحلة معينة
-let currentK = 0, currentS = 0, qIndex = 0, score = 0;
+        children.push(
+          new Paragraph({
+            alignment: AlignmentType.JUSTIFIED,
+            bidirectional: true,
+            spacing: { line: 360 },
+            children: [
+              new TextRun({
+                text: mainText,
+                size: 28,
+                color: "1E293B",
+                font: "Traditional Arabic"
+              }),
+              new TextRun({
+                text: coloredTail,
+                bold: true,
+                size: 28,
+                color: colorInfo.hex,
+                font: "Traditional Arabic"
+              })
+            ]
+          })
+        );
+      });
 
-function startStage(kIdx, sIdx) {
-    currentK = kIdx;
-    currentS = sIdx;
-    qIndex = 0;
-    score = 0;
-    renderQuestion();
-}
+      const doc = new Document({
+        sections: [{
+          properties: {
+            page: {
+              margin: { top: 1134, right: 1134, bottom: 1134, left: 1134 }
+            }
+          },
+          children
+        }]
+      });
 
-function renderQuestion() {
-    const kingdom = gameData[currentK];
-    const stage = kingdom.stages[currentS];
-    const qObj = stage.questions[qIndex];
+      const blob = await Packer.toBlob(doc);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "كتاب_الطيور_المصمم.docx";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
 
-    let html = `
-        <button class="back-btn" onclick="renderKingdom(${currentK})">→ خروج من المرحلة</button>
-        <div class="card">
-            <div class="top-bar">
-                <span>${stage.title}</span>
-                <span>سؤال ${qIndex + 1} من ${stage.questions.length}</span>
-            </div>
-            ${qObj.img ? `<img src="${qObj.img}" class="q-img" style="display:block;">` : ''}
-            <div class="q-text">${qObj.q}</div>
-            <div id="options">
-                ${qObj.options.map((opt, i) => `<button class="opt-btn" onclick="checkAnswer(${i}, this)">${opt}</button>`).join('')}
-            </div>
-            <div class="fact-box" id="factBox">${qObj.fact}</div>
-            <button class="nav-btn" id="nextBtn" style="display:none;" onclick="nextQuestion()">السؤال التالي</button>
-        </div>
-    `;
-    app.innerHTML = html;
-}
-
-function checkAnswer(selected, btn) {
-    const stage = gameData[currentK].stages[currentS];
-    const qObj = stage.questions[qIndex];
-    const buttons = document.querySelectorAll('.opt-btn');
-    
-    buttons.forEach(b => b.disabled = true);
-
-    if (selected === qObj.answer) {
-        btn.classList.add('correct');
-        score++;
-    } else {
-        btn.classList.add('wrong');
-        buttons[qObj.answer].classList.add('correct');
+      document.getElementById("status").textContent = `تم تحميل الملف بنجاح (${rows.length} صفحة للأنواع + صفحة جدول الألوان).`;
     }
-
-    document.getElementById('factBox').style.display = 'block';
-    const nextBtn = document.getElementById('nextBtn');
-    nextBtn.style.display = 'block';
-    if (qIndex === stage.questions.length - 1) {
-        nextBtn.textContent = "عرض نتيجة المرحلة";
-    }
-}
-
-function nextQuestion() {
-    const stage = gameData[currentK].stages[currentS];
-    qIndex++;
-    if (qIndex < stage.questions.length) {
-        renderQuestion();
-    } else {
-        renderResult();
-    }
-}
-
-function renderResult() {
-    const kingdom = gameData[currentK];
-    const stage = kingdom.stages[currentS];
-    const passed = score >= stage.passScore;
-
-    if (passed && getUnlockedStage(kingdom.id) === currentS) {
-        progress[kingdom.id] = currentS + 1;
-        saveProgress();
-    }
-
-    let html = `
-        <div class="card" style="text-align:center;">
-            <h2 style="color:${passed ? 'var(--correct)' : 'var(--wrong)'};">
-                ${passed ? 'أحسنت! اجتزت المرحلة بنجاح' : 'لم تحقق النقاط المطلوبة'}
-            </h2>
-            <p style="font-size:1.1rem;">نتيجتك: <strong>${score}</strong> من <strong>${stage.questions.length}</strong></p>
-            <p style="font-size:0.9rem;color:#556;">الحد الأدنى للاجتياز: ${stage.passScore}</p>
-            <button class="nav-btn" onclick="renderKingdom(${currentK})">العودة إلى مراحل المملكة</button>
-            ${!passed ? `<button class="back-btn" style="width:100%;margin-top:8px;" onclick="startStage(${currentK}, ${currentS})">إعادة المحاولة</button>` : ''}
-        </div>
-    `;
-    app.innerHTML = html;
-}
-
-renderHome();
-</script>
+  </script>
 </body>
 </html>
